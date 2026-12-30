@@ -1,0 +1,37 @@
+# global_caption
+
+core_caption:A 5-second photorealistic street-dance shot: three dancers hit a sharp synchronized hip-hop routine on a wet rooftop at night while the camera circles them fast and low.
+format_and_structure:One continuous take, no cuts. Low orbit of about 270 degrees around the dancers, ending in a push-in on the lead dancer's face.
+visual_design:Photorealistic music-video look, anamorphic lens, neon pink and cyan signs, city skyline, rain puddles that reflect the dancers, light haze, natural motion blur.
+audio_design:Hard hip-hop beat at 100 beats per minute with a deep bass, sneakers squeaking and splashing on the wet floor on every hit.
+
+continuity_requirements:Exactly three dancers in every frame with the same faces and clothes. | Two arms and two legs each, no merging when they cross. | The skyline turns consistently with the camera.
+
+# reference_bank
+
+## reference_bank1
+
+reference_identifier:ref_lead
+label:Lead dancer
+description:A woman in her twenties, dark skin, long box braids with gold rings, oversized orange bomber jacket, black cargo trousers, white sneakers.
+
+## reference_bank2
+
+reference_identifier:ref_left
+label:Dancer left
+description:A slim man with bleached short hair, silver puffer vest over a black hoodie, wide jeans.
+
+## reference_bank3
+
+reference_identifier:ref_right
+label:Dancer right
+description:A tall woman with a shaved head, red tracksuit with white stripes.
+
+# shot_timeline
+
+## shot_timeline1
+
+time_range_seconds:0.0 | 5.0
+shot_caption:0-1.5s: low angle from the front right, all three stomp, swing their arms across and drop into a wide stance on the beat, water splashing. 1.5-3.5s: the camera races around behind them and past the left dancer while they turn, pop their shoulders and kick; the lead's braids whip around. 3.5-5s: the camera swings back to the front, the two at the sides drop to one knee and the lead steps forward, points at the lens and grins as the camera pushes in to her face.
+camera_lighting_and_composition:Gimbal at knee height, fast smooth orbit to the left with parallax between dancers, signs and skyline, then a quick push-in. Neon rim light, wet reflections.
+motion_and_physical_logic:Crisp hits with short holds, real weight in every stomp, jacket and braids follow with a delay, splashes start at the feet.

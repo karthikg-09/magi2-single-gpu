@@ -1,0 +1,43 @@
+# global_caption
+
+core_caption:A 5-second photorealistic high-fashion film with five hard cuts: one model in a liquid-silver coat in a desert at sunset, every shot from a new bold camera angle.
+format_and_structure:Five shots of about one second each with hard cuts on the beat, every shot with its own camera move.
+visual_design:Photorealistic luxury campaign, orange dunes, violet sky, large mirror panels standing in the sand, crisp detail, 35 mm film grain.
+audio_design:Minimal electronic beat with a hard kick on every cut, wind, fabric snapping, a camera shutter click at the end.
+
+continuity_requirements:The same woman, face, haircut and coat in all five shots. | Reflections in the mirrors match her pose. | No other people.
+
+# reference_bank
+
+## reference_bank1
+
+reference_identifier:ref_model
+label:Model
+description:A tall East Asian woman in her twenties with a sharp black bob and a fringe, liquid-silver floor-length coat with a high collar, black gloves, black boots.
+
+# shot_timeline
+
+## shot_timeline1
+
+time_range_seconds:0.0 | 1.0
+shot_caption:Extreme low angle from the sand, she strides over the camera, the coat sweeps across the lens. The camera tilts up with her.
+
+## shot_timeline2
+
+time_range_seconds:1.0 | 2.0
+shot_caption:Hard cut. Aerial top view: she walks alone across a dune, long shadow, the camera spins slowly as it rises.
+
+## shot_timeline3
+
+time_range_seconds:2.0 | 3.0
+shot_caption:Hard cut. Fast side tracking shot past the mirror panels; her reflection appears in one mirror after the other as she turns her head.
+
+## shot_timeline4
+
+time_range_seconds:3.0 | 4.0
+shot_caption:Hard cut. The camera orbits her while she spins once, the silver coat flares out and throws sunset light around.
+
+## shot_timeline5
+
+time_range_seconds:4.0 | 5.0
+shot_caption:Hard cut. Extreme close-up of her face, crash zoom to her eyes as she looks straight into the lens, wind moves the fringe.

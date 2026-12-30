@@ -1,0 +1,31 @@
+# global_caption
+
+core_caption:A 5-second photorealistic night duel in heavy rain: a woman with a sword and a man with a spear fight in a bamboo courtyard while the camera whips from one to the other and spins around the final clash.
+format_and_structure:One continuous take with a whip pan and a fast arc, normal speed, then slow motion for the last second.
+visual_design:Photorealistic martial-arts film, cold blue moonlight and two warm paper lanterns, heavy rain, wet stone, splashes and sparks, high contrast.
+audio_design:Heavy rain, feet splashing, a sharp whoosh for every swing, a loud metallic clang at the clash, then the sound drops to a low rumble in slow motion.
+
+continuity_requirements:Exactly two fighters. | The sword stays in her right hand and the spear in both of his hands. | Blades stay straight and solid.
+
+# reference_bank
+
+## reference_bank1
+
+reference_identifier:ref_woman
+label:Swordswoman
+description:A woman of about thirty with a wet black ponytail, dark green robe with leather belt and arm guards, a straight steel sword.
+
+## reference_bank2
+
+reference_identifier:ref_man
+label:Spearman
+description:A broad man of about forty with a short beard, torn grey robe, a long wooden spear with a steel tip and a red tassel.
+
+# shot_timeline
+
+## shot_timeline1
+
+time_range_seconds:0.0 | 5.0
+shot_caption:0-1.5s: the camera follows the spear tip as he thrusts towards the woman; she bends backwards and the tip passes over her face. 1.5-3s: whip pan to her as she spins low, water flying off her robe, and cuts upward; he blocks with the shaft and steps back. 3-4s: both leap at each other and the weapons meet, sparks and rain burst outward. 4-5s: slow motion, the camera arcs around the crossed weapons and their faces, every raindrop visible.
+camera_lighting_and_composition:Handheld energy, close to the action, low angle in the spin, whip pan, then a smooth 120-degree arc.
+motion_and_physical_logic:Clear weight shifts, robes heavy with water, the red tassel trails the spear tip, splashes where feet land.

@@ -1,0 +1,31 @@
+# global_caption
+
+core_caption:A 5-second photorealistic one-take of a Bollywood-style dance in a Holi festival street: the camera drops from above through clouds of coloured powder and circles the lead dancer as the crowd dances around her.
+format_and_structure:One continuous take. Crane drop from high above to eye level, then a half orbit around the lead dancer.
+visual_design:Photorealistic big-budget film look, bright midday sun, old Indian city street with balconies and flags, thick clouds of pink, yellow and blue powder, 35 mm lens, shallow depth of field at the end.
+audio_design:Loud dhol drums and hand claps, cheering crowd, ankle bells, the soft burst of powder thrown into the air.
+
+continuity_requirements:The lead dancer keeps the same face, white and turquoise lehenga and long black plait. | Nobody appears twice. | Powder stays on clothes and skin once it has landed.
+
+# reference_bank
+
+## reference_bank1
+
+reference_identifier:ref_lead
+label:Lead dancer
+description:An Indian woman in her twenties, long black plait, white lehenga with turquoise and mirror embroidery, silver jhumkas, colour stains on her cheeks.
+
+## reference_bank2
+
+reference_identifier:ref_crowd
+label:Festival crowd
+description:About twenty young men and women in white kurtas stained with colour, dancing in rows behind and beside her.
+
+# shot_timeline
+
+## shot_timeline1
+
+time_range_seconds:0.0 | 5.0
+shot_caption:0-1.5s: straight-down view of the street, dancers form a circle around the lead as she spins once with her skirt opening like a flower; a ring of pink powder bursts outward. 1.5-3s: the camera falls through the powder cloud, tilts up and lands at eye level in front of her as the crowd jumps with raised arms. 3-5s: the camera circles her to the right; she throws yellow powder towards the lens with both hands, snaps her head to the side on the drum hit and laughs while the crowd dances in step behind her.
+camera_lighting_and_composition:Fast crane drop with a tilt from top view to horizontal, then a smooth half orbit at chest height. Sunbeams through powder.
+motion_and_physical_logic:The skirt keeps turning after her body stops, powder expands, slows and drifts, the crowd lands from its jump together.
