@@ -1,15 +1,16 @@
 # MAGI-2 on a single GPU
 
-Scripts and patches to run [MAGI-2](https://huggingface.co/sand-ai/MAGI-2), a 482B video and audio model, on one GPU.
+Generate video with sound from a text prompt with [MAGI-2](https://huggingface.co/sand-ai/MAGI-2), a 482B open-weights model, on one GPU.
 
-- **10-step sampling**: 5 seconds of video in 2 min 38 s to 2 min 51 s instead of 4 min 10 s, without a LoRA
-- **Speed patch for RBA-MAGI-2** in single-GPU mode: 350 ms instead of 917 ms for one expert layer
+- **Faster clips**: 5 seconds of video in under 3 minutes instead of 4 min 10 s, without a LoRA
+- **One command** from prompt to MP4, and one to download all models
+- **Speed patch for RBA-MAGI-2**: expert layers run 2.6 times as fast on a single GPU
 
 | Street dance | Holi | Rain duel |
 | --- | --- | --- |
 | [![Street dance](samples/street_dance.jpg)](samples/street_dance.mp4) | [![Holi](samples/holi.jpg)](samples/holi.mp4) | [![Rain duel](samples/rain_duel.jpg)](samples/rain_duel.mp4) |
 
-10 steps, 896×512, 25 fps, with sound, seed 42. Prompts are in [`prompts`](prompts).
+896×512, 25 fps, with sound. Click a picture for the video. The prompts are in [`prompts`](prompts).
 
 ## Results
 
@@ -21,7 +22,7 @@ One RTX PRO 6000 (96 GB) with 270 GB of RAM. 5-second clips at 25 fps with sound
 | 896×512 | **10** | **2 min 38 s – 2 min 51 s** |
 | 1280×720 | **10** | **7 min 50 s – 7 min 59 s** |
 
-SSIM of the 10-step clips to the 16-step clips with the same seed: Holi 0.85, rain duel 0.80, street dance 0.70.
+16 steps is MAGI-2's default. Similarity (SSIM) of the faster clips to it, with the same seed: Holi 0.85, rain duel 0.80, street dance 0.70.
 
 ## Requirements
 
@@ -69,7 +70,7 @@ python $REPO/generate.py --comfy $COMFY --prompt $REPO/prompts/rain_duel.txt --o
 
 | Option | Default | |
 | --- | --- | --- |
-| `--steps` | 10 | 10 or 16 |
+| `--steps` | 10 | 10 is faster, 16 is MAGI-2's default |
 | `--width`, `--height` | 896, 512 | up to 1280×720 |
 | `--seconds` | 5 | |
 | `--fps` | 25 | 12.5 or 25 |
@@ -77,9 +78,9 @@ python $REPO/generate.py --comfy $COMFY --prompt $REPO/prompts/rain_duel.txt --o
 | `--bits` | 4 | bits per expert weight, 1 to 4. Lower needs less memory |
 | `--ram-gb` | 0 | RAM for the experts. 0 is automatic |
 
-## How the 10 steps work
+## How it is faster
 
-MAGI-2 uses 16 steps. This keeps steps 1 to 6, 9, 12, 15 and 16 of the same schedule and covers the gaps with a second-order update (DPM-Solver++ 2M), computed separately for picture and sound.
+MAGI-2 computes a clip in 16 steps. This repository uses 10: it keeps steps 1 to 6, 9, 12, 15 and 16 of the same schedule and covers the gaps with a second-order update (DPM-Solver++ 2M), computed separately for picture and sound.
 
 ## Speed patch for RBA-MAGI-2
 
