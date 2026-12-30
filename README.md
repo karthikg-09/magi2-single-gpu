@@ -4,7 +4,7 @@ Generate video with sound from a text prompt with [MAGI-2](https://huggingface.c
 
 - **Faster clips**: 5 seconds of video in under 3 minutes instead of 4 min 10 s, without a LoRA
 - **One command** from prompt to MP4, and one to download all models
-- **Speed patch for RBA-MAGI-2**: expert layers run 2.6 times as fast on a single GPU
+- **Faster RBA-MAGI-2**: its expert layers run 2.6 times as fast on a single GPU
 
 | Street dance | Holi | Rain duel |
 | --- | --- | --- |
@@ -82,9 +82,9 @@ python $REPO/generate.py --comfy $COMFY --prompt $REPO/prompts/rain_duel.txt --o
 
 MAGI-2 computes a clip in 16 steps. This repository uses 10: it keeps steps 1 to 6, 9, 12, 15 and 16 of the same schedule and covers the gaps with a second-order update (DPM-Solver++ 2M), computed separately for picture and sound.
 
-## Speed patch for RBA-MAGI-2
+## RBA-MAGI-2 with a faster single-GPU mode
 
-[`patches/rba-magi-2-single-gpu.patch`](patches/rba-magi-2-single-gpu.patch) speeds up the single-GPU mode of [RBA-MAGI-2](https://github.com/DAGroup-PKU/RBA-MAGI-2) on an RTX PRO 6000. It uses the [NVFP4 weights](https://huggingface.co/DAGroup-PKU/RBA-MAGI-2-NVFP4) (298 GB).
+[`rba-magi-2`](rba-magi-2) runs without ComfyUI. It contains [RBA-MAGI-2](https://github.com/DAGroup-PKU/RBA-MAGI-2) with these changes to its single-GPU mode on an RTX PRO 6000:
 
 - runs the 4-bit weights directly instead of expanding them to 16 bits
 - keeps the fused mixing kernel on for long clips (`MAGI2_SINGLE_FUSED_MHC=0` turns it off)
@@ -94,13 +94,21 @@ MAGI-2 computes a clip in 16 steps. This repository uses 10: it keeps steps 1 to
 | One expert layer, 30,800 tokens, random input | Time | Peak memory |
 | --- | ---: | ---: |
 | Before | 917 ms | 23.4 GiB |
-| **With the patch** | **350 ms** | **11.7 GiB** |
+| **With the changes** | **350 ms** | **11.7 GiB** |
+
+It needs 260 GB of RAM and its own [NVFP4 weights](https://huggingface.co/DAGroup-PKU/RBA-MAGI-2-NVFP4) (298 GB):
 
 ```bash
-git clone -b single-gpu https://github.com/karthikg-09/RBA-MAGI-2
+cd $REPO/rba-magi-2
+pip install -r requirements.txt
+hf download DAGroup-PKU/RBA-MAGI-2-NVFP4 --local-dir ckpt/RBA-MAGI-2-NVFP4
+
+torchrun --nproc_per_node=1 inference/pipeline/entry.py \
+    --kernel-backend pro6000 --single-gpu --dram-mode in_memory --no-enhance \
+    --prompt-file ../prompts/rain_duel.txt --seconds 5 --resolution 540p --fps 25 --output output/
 ```
 
-This branch is RBA-MAGI-2 with the patch already applied. Run it as its README describes, with `--kernel-backend pro6000 --single-gpu --dram-mode in_memory`.
+All options and the other files it needs are in its [README](rba-magi-2/README.md).
 
 ## License
 

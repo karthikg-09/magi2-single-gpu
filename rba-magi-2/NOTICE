@@ -1,3 +1,5 @@
+This branch is a modification of RBA-MAGI-2 (https://github.com/DAGroup-PKU/RBA-MAGI-2), which is based on the MAGI model. Changed on 30 December 2026: single_pro6000.py, sm120_attn_mhc.py, sm120_moe_grouped.py and sm120_quant.py in inference/backends/pro6000.
+
 The MAGI model is released under the MAGI Model Community License Agreement. Copyright © 2026 SANDAI PTE. LIMITED. To the maximum extent permitted by law, the licensor shall not be liable for any claims, damages or other liability arising out of the use of this model, whether in contract, tort or otherwise.
 
 

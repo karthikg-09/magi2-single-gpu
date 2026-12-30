@@ -113,7 +113,7 @@ def get_sm120_moe_ext() -> Any:
 
         base_cuda_flags = [
             "-O3",
-            "-std=c++17",
+            "-std=c++20",
             "-U__CUDA_NO_HALF_OPERATORS__",
             "-U__CUDA_NO_HALF_CONVERSIONS__",
             "-U__CUDA_NO_BFLOAT16_CONVERSIONS__",
@@ -149,7 +149,7 @@ def get_sm120_moe_ext() -> Any:
                                 name=ext_name,
                                 sources=[str(KERNEL_CU_PATH)],
                                 build_directory=str(build_dir),
-                                extra_cflags=["-O3", "-std=c++17"],
+                                extra_cflags=["-O3", "-std=c++20"],
                                 extra_cuda_cflags=cuda_flags,
                                 extra_include_paths=inc_dirs,
                                 verbose=False,

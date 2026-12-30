@@ -3,7 +3,7 @@ Copyright © 2026 SANDAI PTE. LIMITED. All rights reserved.
 
 About this repository
 ---------------------
-This repository contains modifications based on the MAGI model (MAGI-2, https://huggingface.co/sand-ai/MAGI-2) by Sand.ai. It is not an official release of Sand.ai, and Sand.ai has neither approved nor endorsed it. Modified on 30 December 2026: patches/rba-magi-2-single-gpu.patch changes files of RBA-MAGI-2, and patches/magi2-mamad-10-steps.patch changes engine/steps.py of ComfyUI-MAGI2-Mamad. Both projects are themselves modifications of MAGI-2. The repository contains no model weights. The clips in samples/ were generated with MAGI-2.
+This repository contains modifications based on the MAGI model (MAGI-2, https://huggingface.co/sand-ai/MAGI-2) by Sand.ai. It is not an official release of Sand.ai, and Sand.ai has neither approved nor endorsed it. Modified on 30 December 2026: rba-magi-2/ contains RBA-MAGI-2 (https://github.com/DAGroup-PKU/RBA-MAGI-2, commit a37e70d) with changes listed in rba-magi-2/NOTICE, and patches/magi2-mamad-10-steps.patch changes engine/steps.py of ComfyUI-MAGI2-Mamad. Both projects are themselves modifications of MAGI-2. The repository contains no model weights. The clips in samples/ were generated with MAGI-2.
 
 Below follows the rest of the NOTICE file of MAGI-2, unchanged.
 

@@ -201,11 +201,11 @@ def _get_sm120_cuda_ext(device: Optional[torch.device] = None) -> Optional[Any]:
                     name=mod_name,
                     sources=[str(cu_path)],
                     build_directory=str(build_dir),
-                    extra_cflags=["-O3", "-std=c++17"],
+                    extra_cflags=["-O3", "-std=c++20"],
                     extra_cuda_cflags=[
                         "-O3",
                         "--use_fast_math",
-                        "-std=c++17",
+                        "-std=c++20",
                         "-gencode=arch=compute_120a,code=sm_120a",
                     ],
                     extra_include_paths=inc_dirs,
