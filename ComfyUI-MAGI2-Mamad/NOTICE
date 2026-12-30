@@ -5,6 +5,8 @@ About this package
 ------------------
 This ComfyUI node is a modification based on the MAGI model (MAGI-2, https://huggingface.co/sand-ai/MAGI-2) by Sand.ai. It is not an official release of Sand.ai, and Sand.ai has neither approved nor endorsed it. Modified on 28 and 29 December 2026: engine/layout.py and engine/text.py contain changed parts of Sand.ai's code; engine/model.py, engine/steps.py and engine/kernels.py follow its computation in new code. The other code taken over is listed in THIRD_PARTY_LICENSES.md. The package contains no model weights. engine/preview.safetensors, a small colour map for the preview, was fitted on clips made with MAGI-2.
 
+This copy was changed on 30 December 2026: engine/steps.py, a second-order update between the steps that MAGI2_SECOND_ORDER=1 turns on.
+
 Below follows the rest of the NOTICE file of MAGI-2, unchanged.
 
 

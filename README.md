@@ -38,12 +38,7 @@ Tested with Python 3.12, PyTorch 2.14.1 (CUDA 13.0) and ComfyUI 0.50.0.
 git clone https://github.com/karthikg-09/magi2-single-gpu
 export REPO=$PWD/magi2-single-gpu COMFY=/path/to/ComfyUI
 
-cd $COMFY/custom_nodes
-git clone https://github.com/mamad8c/ComfyUI-MAGI2-Mamad
-cd ComfyUI-MAGI2-Mamad
-git checkout a65aff0
-git apply $REPO/patches/magi2-mamad-10-steps.patch
-
+cp -r $REPO/ComfyUI-MAGI2-Mamad $COMFY/custom_nodes/
 pip install huggingface_hub
 python $REPO/download.py --comfy $COMFY
 ```
@@ -80,7 +75,7 @@ python $REPO/generate.py --comfy $COMFY --prompt $REPO/prompts/rain_duel.txt --o
 
 ## How it is faster
 
-MAGI-2 computes a clip in 16 steps. This repository uses 10: it keeps steps 1 to 6, 9, 12, 15 and 16 of the same schedule and covers the gaps with a second-order update (DPM-Solver++ 2M), computed separately for picture and sound.
+MAGI-2 computes a clip in 16 steps. This repository uses 10: it keeps steps 1 to 6, 9, 12, 15 and 16 of the same schedule and covers the gaps with a second-order update (DPM-Solver++ 2M), computed separately for picture and sound. The code is in [`steps.py`](ComfyUI-MAGI2-Mamad/engine/steps.py).
 
 ## RBA-MAGI-2 with a faster single-GPU mode
 

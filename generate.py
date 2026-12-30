@@ -71,7 +71,7 @@ def main():
     prompt = a.prompt.read_text(encoding="utf-8")
     steps_py = a.comfy / "custom_nodes/ComfyUI-MAGI2-Mamad/engine/steps.py"
     if a.steps == 10 and (not steps_py.is_file() or "MAGI2_SECOND_ORDER" not in steps_py.read_text(encoding="utf-8")):
-        p.error("the 10-step patch is not applied, see README.md")
+        p.error("copy ComfyUI-MAGI2-Mamad from this repository into ComfyUI/custom_nodes, see README.md")
 
     log_path = a.out.with_suffix(".log")
     with open(log_path, "w") as log:
