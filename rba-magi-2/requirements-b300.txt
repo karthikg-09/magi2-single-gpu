@@ -1,0 +1,4 @@
+# Extra packages for B300 stack9 with AGY-Hybrid-ShardedKV, Protect104, and AGY v5 FA4 rebalance
+flash-attn-4==4.0.0b20
+# Optional: only required for legacy `--b300-step-cache s8_legacy` (default `agy_hybrid` needs zero cache-dit)
+cache-dit==1.5.1

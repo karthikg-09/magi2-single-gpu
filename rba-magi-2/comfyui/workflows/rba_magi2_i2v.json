@@ -1,0 +1,260 @@
+{
+  "last_node_id": 6,
+  "last_link_id": 6,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [40, 40],
+      "size": [440, 160],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "RBA-MAGI-2 Image-to-Video + Audio Guide",
+      "properties": {},
+      "widgets_values": [
+        "RBA-MAGI-2 Image-to-Video (I2V)\n\n1. Upload or select a starting frame in LoadImage (e.g. copy assets/sample_000.jpeg into ComfyUI/input/).\n2. Select kernel_backend ('auto', 'pro6000', 'hopper', or 'b300') and num_gpus.\n3. Sparse Protect104 is automatically disabled for I2V; B300 uses dense stack9 + AGY v5 FA4 rebalance."
+      ],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 2,
+      "type": "RBAMagi2Config",
+      "pos": [40, 240],
+      "size": [440, 500],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "config",
+          "type": "MAGI2_CONFIG",
+          "links": [1],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RBAMagi2Config"
+      },
+      "widgets_values": [
+        "auto",
+        1,
+        "auto",
+        "auto",
+        "auto",
+        "dense",
+        "off",
+        "v5",
+        "turbo",
+        "auto",
+        true,
+        "",
+        "",
+        "",
+        -1,
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [540, 40],
+      "size": [340, 320],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [2],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "sample_000.jpeg",
+        "image"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "RBAMagi2Generate",
+      "pos": [940, 120],
+      "size": [480, 480],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "config",
+          "type": "MAGI2_CONFIG",
+          "link": 1
+        },
+        {
+          "name": "first_frame",
+          "type": "IMAGE",
+          "shape": 7,
+          "link": 2
+        },
+        {
+          "name": "reference_image",
+          "type": "IMAGE",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "reference_audio",
+          "type": "AUDIO",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "references",
+          "type": "MAGI2_REFS",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [3],
+          "slot_index": 0
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [4],
+          "slot_index": 1
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [5],
+          "slot_index": 2
+        },
+        {
+          "name": "mp4_path",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RBAMagi2Generate"
+      },
+      "widgets_values": [
+        "Starting from the exact framing of the input image, the camera steadily follows the young girl from behind as she walks down the misty forest path, pushes aside dense foreground branches, and steps into bright sunlight overlooking a sparkling blue ocean. Natural diegetic audio: footsteps on wet stones, rising wind through pine needles, rustling leaves, and swelling ocean waves.",
+        "720p",
+        "16:9",
+        "25.0",
+        10.0,
+        42,
+        "fixed",
+        true,
+        "rba_magi2_i2v",
+        ""
+      ]
+    },
+    {
+      "id": 5,
+      "type": "CreateVideo",
+      "pos": [1480, 160],
+      "size": [260, 140],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 5
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "shape": 7,
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [6],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [25.0]
+    },
+    {
+      "id": 6,
+      "type": "SaveVideo",
+      "pos": [1800, 160],
+      "size": [340, 320],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 6
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "video/RBA_MAGI2_i2v",
+        "auto",
+        "auto"
+      ]
+    }
+  ],
+  "links": [
+    [1, 2, 0, 4, 0, "MAGI2_CONFIG"],
+    [2, 3, 0, 4, 1, "IMAGE"],
+    [3, 4, 0, 5, 0, "IMAGE"],
+    [4, 4, 1, 5, 2, "AUDIO"],
+    [5, 4, 2, 5, 1, "FLOAT"],
+    [6, 5, 0, 6, 0, "VIDEO"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.85,
+      "offset": [0, 0]
+    }
+  },
+  "version": 0.4
+}

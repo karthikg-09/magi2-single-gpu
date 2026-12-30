@@ -1,0 +1,13 @@
+[project]
+name = "rba-magi-2"
+description = "Accelerated multi-architecture ComfyUI custom nodes and workflows for 482B audio-video MAGI-2 (B300, RTX PRO 6000 NVFP4 8-GPU & 1-GPU, H200/H100 8/4/2/1-GPU)."
+version = "1.0.0"
+license = { file = "LICENSE" }
+
+[project.urls]
+Repository = "https://github.com/DAGroup-PKU/RBA-MAGI-2"
+
+[tool.comfy]
+PublisherId = "dagroup-pku"
+DisplayName = "RBA-MAGI-2"
+Icon = "https://raw.githubusercontent.com/DAGroup-PKU/RBA-MAGI-2/main/logo.png"
