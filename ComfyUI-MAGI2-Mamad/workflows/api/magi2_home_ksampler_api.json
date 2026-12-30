@@ -1,0 +1,189 @@
+{
+  "1": {
+    "class_type": "MAGI2HomeLoadModel",
+    "inputs": {
+      "experts": "magi2_1-2-4bit.safetensors",
+      "trunk": "auto",
+      "ram_gb": 0,
+      "trunk_layers": -1,
+      "card_gb": -1.0,
+      "ssd_gb_s": 0.0,
+      "read_ahead": "auto",
+      "retries": 3,
+      "unload_models": true,
+      "self_test": true,
+      "keep_timings": true,
+      "keep_free_gb": 1.0,
+      "min_bits": "auto",
+      "piece_tokens": 0,
+      "waiting_tokens": -1,
+      "trunk_from_ssd": "auto"
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Load Model"
+    }
+  },
+  "2": {
+    "class_type": "MAGI2HomeForKSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "text_encoder": "qwen3.5_27b_w4a8_int.safetensors",
+      "quality": "balanced",
+      "bits": "auto",
+      "audio_shift": 3.0
+    },
+    "_meta": {
+      "title": "MAGI-2 Home for KSampler"
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "A continuous realistic chest-up shot in a snowy pine forest on a bright winter morning. A woman of about thirty with freckles, a green wool hat and a dark blue parka crouches in front of the camera. Right behind her a huge brown moose walks slowly from left to right between the trees, its breath steaming. She does not turn around. She looks into the lens and whispers clearly in English, “They are very hard to spot.” Her face and mouth stay fully visible. The camera stays still. Close, clear whisper, hooves crunching in the snow, one deep snort. No music, no captions.",
+      "clip": [
+        "2",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "4": {
+    "class_type": "MAGI2HomeEmptyLatent",
+    "inputs": {
+      "width": 896,
+      "height": 512,
+      "seconds": 5.0,
+      "fps": 12.5,
+      "frame_fit": "crop",
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Empty Latent"
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "seed": 42,
+      "steps": 16,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "positive": [
+        "3",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ],
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "6": {
+    "class_type": "LTXVSeparateAVLatent",
+    "inputs": {
+      "av_latent": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Separate AV Latent"
+    }
+  },
+  "7": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "wan2.2_vae.safetensors"
+    },
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "10": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "6",
+        0
+      ],
+      "vae": [
+        "7",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "11": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "6",
+        1
+      ],
+      "vae": [
+        "2",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "VAE Decode Audio"
+    }
+  },
+  "12": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "10",
+        0
+      ],
+      "fps": 12.5,
+      "audio": [
+        "11",
+        0
+      ],
+      "bit_depth": "auto",
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none"
+    },
+    "_meta": {
+      "title": "Create Video"
+    }
+  },
+  "13": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "12",
+        0
+      ],
+      "filename_prefix": "video/MAGI-2",
+      "format": "mp4",
+      "codec": "auto",
+      "format.codec": "auto"
+    },
+    "_meta": {
+      "title": "Save Video"
+    }
+  }
+}

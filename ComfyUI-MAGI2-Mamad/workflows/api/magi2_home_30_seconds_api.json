@@ -1,0 +1,233 @@
+{
+  "1": {
+    "class_type": "MAGI2HomeLoadModel",
+    "inputs": {
+      "experts": "magi2_1-2-4bit.safetensors",
+      "trunk": "auto",
+      "ram_gb": 0,
+      "trunk_layers": -1,
+      "card_gb": -1.0,
+      "ssd_gb_s": 0.0,
+      "read_ahead": "auto",
+      "retries": 3,
+      "unload_models": true,
+      "self_test": true,
+      "keep_timings": true,
+      "keep_free_gb": 1.0,
+      "min_bits": "auto",
+      "piece_tokens": 0,
+      "waiting_tokens": -1,
+      "trunk_from_ssd": "auto"
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Load Model"
+    }
+  },
+  "2": {
+    "class_type": "MAGI2HomeTextEncode",
+    "inputs": {
+      "text_encoder": "qwen3.5_27b_w4a8_int.safetensors",
+      "prompt": "A 30-second photorealistic horror film in first-person view, seen directly through the eyes of Daniel, a terrified man on the run. Clean full-frame widescreen picture, sharp from edge to edge. Four shots, joined by hard cuts.\n\nShot 1, short. A long corridor in the Backrooms: damp beige carpet, low ceiling, humming fluorescent tubes, old yellow wallpaper with a pattern of faded brown flowers. Daniel's bare right hand reaches out and touches one of the printed flowers while he mutters in a hoarse voice: \"Day three. Still no way out.\" The flower unfolds under his finger into a real orange and black butterfly and flutters away. He whispers: \"What?\"\n\nShot 2, short. Looking down the same corridor. The humming stops. In one fast wave, from the far end towards us, all the flowers on both walls open into thousands of orange and black butterflies. The right wall bulges and rips open, and a huge four-legged monster bursts out. Its whole body is covered in a thick, living coat of orange and black butterflies, their wings beating all over its back, shoulders and legs. Between the wings, dark roses and thorny stems. Its head is one giant dark red rose. The petals peel back from a round throat full of thorn teeth, and it roars straight at us.\n\nShot 3, the longest shot, one continuous and violently fast chase. Daniel runs for his life, looking back over his shoulder. The view bounces hard up and down with every step, the walls streak past in motion blur. Butterflies cover both walls and burst into the air in clouds as the monster charges through them. It gallops towards us on the carpet, faster than he can run, getting bigger and bigger. He screams: \"Go, go, go!\" Then it jumps up onto the left wall and gallops along the wall itself: its body is turned completely sideways, all four feet are on the wallpaper, its back points at the opposite wall, and the carpet below it is empty. Its claws rip long strips of wallpaper loose and the lights burst as it passes. It overtakes the light, leaps off the wall straight at our face, the thorn mouth wide open. Daniel spins around: right in front of him is a white door with warm light beneath it. His hand slams down the handle, he crashes through, and the door bangs shut behind him.\n\nShot 4. Sudden calm. A cosy living room in golden evening light, a ticking clock, soup steaming on the table. A woman in a green sweater stands close to us, in front of old yellow wallpaper with a pattern of faded brown flowers. She turns to us with a relieved smile and says at once: \"Daniel? You're home!\" While she is still speaking, the flowers on the wall behind her begin to open, one after another, into orange and black butterflies. The clock stops. Her smile fades at the look on his face, and she asks: \"What is it?\" Now the whole wall behind her is alive with beating wings. It bulges, tears open, and the giant dark red rose slowly pushes out right behind her shoulder. She hears the rustling and turns her head. The petals peel open. Cut to black.\n\nLook: gritty realism, natural motion blur, tactile detail on dusty wings, wet petals and torn paper. Sickly greenish-yellow light in the corridor, warm golden light in the living room.\n\nSound, loud and close: electric hum, pounding footsteps, ragged panting, screaming, thousands of wings swelling into a storm, ripping paper, bursting lights, a deep deafening roar. After the door bangs shut: only breathing and a ticking clock, then the dry rustle of wings growing behind her. No music."
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Text Encode"
+    }
+  },
+  "3": {
+    "class_type": "MAGI2HomeEmptyLatent",
+    "inputs": {
+      "width": 1280,
+      "height": 720,
+      "seconds": 30.0,
+      "fps": 12.5,
+      "frame_fit": "crop",
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Empty Latent"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "wan2.2_vae.safetensors"
+    },
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "5": {
+    "class_type": "MAGI2HomeLoadLoRA",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+      "strength_model": 0.8,
+      "skip_layers": "0,1"
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Load LoRA"
+    }
+  },
+  "6": {
+    "class_type": "MAGI2HomeKSamplerAdvanced",
+    "inputs": {
+      "model": [
+        "14",
+        0
+      ],
+      "add_noise": "enable",
+      "noise_seed": 42,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "positive": [
+        "2",
+        0
+      ],
+      "latent_image": [
+        "3",
+        0
+      ],
+      "start_at_step": 0,
+      "end_at_step": 10000,
+      "return_with_leftover_noise": "disable",
+      "quality": "balanced",
+      "bits": "1.58*8",
+      "video_shift": 7.0,
+      "audio_shift": 3.0
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Sampler (Advanced)"
+    }
+  },
+  "7": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "6",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "Preview as Text"
+    }
+  },
+  "8": {
+    "class_type": "MAGI2HomeDecode",
+    "inputs": {
+      "samples": [
+        "6",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ],
+      "video": "all",
+      "drop_last_frames": true
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Decode"
+    }
+  },
+  "9": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "fps": [
+        "8",
+        2
+      ],
+      "audio": [
+        "8",
+        1
+      ],
+      "bit_depth": "auto",
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none"
+    },
+    "_meta": {
+      "title": "Create Video"
+    }
+  },
+  "10": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "9",
+        0
+      ],
+      "filename_prefix": "video/MAGI-2",
+      "format": "mp4",
+      "codec": "auto",
+      "format.codec": "auto"
+    },
+    "_meta": {
+      "title": "Save Video"
+    }
+  },
+  "12": {
+    "inputs": {
+      "method": "mamad",
+      "tau": 0.0,
+      "tau_noise": -1.0,
+      "keep": 0.0,
+      "extra_tokens": "auto",
+      "first_step": 2,
+      "last_step": 10000,
+      "full_layers": "auto",
+      "model": [
+        "5",
+        0
+      ]
+    },
+    "class_type": "MAGI2HomeAttention",
+    "_meta": {
+      "title": "MAGI-2 Home Attention"
+    }
+  },
+  "13": {
+    "class_type": "MAGI2HomeSmallSteps",
+    "inputs": {
+      "model": [
+        "12",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ],
+      "small_steps": 1,
+      "scale": 0.5
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Small Steps"
+    }
+  },
+  "14": {
+    "class_type": "MAGI2HomeSmallSteps",
+    "inputs": {
+      "model": [
+        "13",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ],
+      "small_steps": 6,
+      "scale": 0.75
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Small Steps"
+    }
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "1": {
+    "inputs": {
+      "image": "example.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "First picture"
+    }
+  },
+  "2": {
+    "inputs": {
+      "image": "example.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Last picture"
+    }
+  },
+  "3": {
+    "inputs": {
+      "vae_name": "wan2.2_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "4": {
+    "inputs": {
+      "experts": "magi2_1-2-4bit.safetensors",
+      "trunk": "auto",
+      "ram_gb": 0,
+      "trunk_layers": -1,
+      "card_gb": -1,
+      "ssd_gb_s": 0,
+      "read_ahead": "auto",
+      "retries": 3,
+      "unload_models": true,
+      "self_test": true,
+      "keep_timings": true,
+      "keep_free_gb": 1,
+      "min_bits": "auto",
+      "piece_tokens": 0,
+      "waiting_tokens": -1,
+      "trunk_from_ssd": "auto"
+    },
+    "class_type": "MAGI2HomeLoadModel",
+    "_meta": {
+      "title": "MAGI-2 Home Load Model"
+    }
+  },
+  "5": {
+    "inputs": {
+      "text_encoder": "qwen3.5_27b_w4a8_int.safetensors",
+      "prompt": "One continuous shot without a cut. The scene of the first picture begins to move, one thing after the other, until everything stands as in the last picture. The camera stays still. Audio: the sounds of the place."
+    },
+    "class_type": "MAGI2HomeTextEncode",
+    "_meta": {
+      "title": "MAGI-2 Home Text Encode"
+    }
+  },
+  "6": {
+    "inputs": {
+      "width": 640,
+      "height": 368,
+      "seconds": 5,
+      "fps": 12.5,
+      "frame_fit": "crop",
+      "batch_size": 1,
+      "first_frame": [
+        "1",
+        0
+      ],
+      "last_frame": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "MAGI2HomeEmptyLatent",
+    "_meta": {
+      "title": "MAGI-2 Home Empty Latent"
+    }
+  },
+  "7": {
+    "inputs": {
+      "lora_name": "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+      "strength_model": 1,
+      "skip_layers": "0,1",
+      "model": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "MAGI2HomeLoadLoRA",
+    "_meta": {
+      "title": "MAGI-2 Home Load LoRA"
+    }
+  },
+  "8": {
+    "inputs": {
+      "seed": 42,
+      "steps": 6,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "quality": "balanced",
+      "model": [
+        "7",
+        0
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "MAGI2HomeKSampler",
+    "_meta": {
+      "title": "MAGI-2 Home Sampler"
+    }
+  },
+  "10": {
+    "inputs": {
+      "source": [
+        "8",
+        2
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "Preview as Text"
+    }
+  },
+  "11": {
+    "inputs": {
+      "video": "all",
+      "drop_last_frames": true,
+      "samples": [
+        "8",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "MAGI2HomeDecode",
+    "_meta": {
+      "title": "MAGI-2 Home Decode"
+    }
+  },
+  "12": {
+    "inputs": {
+      "fps": [
+        "11",
+        2
+      ],
+      "bit_depth": "auto",
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none",
+      "images": [
+        "11",
+        0
+      ],
+      "audio": [
+        "11",
+        1
+      ]
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "Create Video"
+    }
+  },
+  "13": {
+    "inputs": {
+      "filename_prefix": "video/MAGI-2",
+      "format": "mp4",
+      "format.codec": "auto",
+      "codec": "auto",
+      "video": [
+        "12",
+        0
+      ]
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "Save Video"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+name: Something went wrong
+description: An error, a crash or a bad clip
+title: "Problem: "
+labels: ["problem"]
+body:
+  - type: textarea
+    id: did
+    attributes:
+      label: What did you do?
+      description: And what happened then?
+    validations:
+      required: true
+  - type: textarea
+    id: block
+    attributes:
+      label: The block from the console
+      description: >-
+        When one of our nodes fails, ComfyUI's console shows a block between two lines, "copy from here" and "to here". Paste all of it.
+        It has no prompt, and we remove folders and names. Look through it once before you send it.
+        No block? Then paste the last lines of the console and name your card, RAM and system.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Your workflow (optional)
+      description: Drag the workflow's JSON file in here, or a picture that ComfyUI saved with it. Your prompt is in it.
+    validations:
+      required: false
