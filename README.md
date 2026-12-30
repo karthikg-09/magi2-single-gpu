@@ -87,7 +87,7 @@ MAGI-2 computes a clip in 16 steps. This repository uses 10: it keeps steps 1 to
 [`patches/rba-magi-2-single-gpu.patch`](patches/rba-magi-2-single-gpu.patch) speeds up the single-GPU mode of [RBA-MAGI-2](https://github.com/DAGroup-PKU/RBA-MAGI-2) on an RTX PRO 6000. It uses the [NVFP4 weights](https://huggingface.co/DAGroup-PKU/RBA-MAGI-2-NVFP4) (298 GB).
 
 - runs the 4-bit weights directly instead of expanding them to 16 bits
-- keeps the fused mixing kernel on for long clips
+- keeps the fused mixing kernel on for long clips (`MAGI2_SINGLE_FUSED_MHC=0` turns it off)
 - loads the next experts while attention runs
 - compiles the kernels as C++20, which PyTorch 2.14 needs. With C++17 they fail to compile and slower code runs instead
 
@@ -97,12 +97,10 @@ MAGI-2 computes a clip in 16 steps. This repository uses 10: it keeps steps 1 to
 | **With the patch** | **350 ms** | **11.7 GiB** |
 
 ```bash
-git clone https://github.com/DAGroup-PKU/RBA-MAGI-2 && cd RBA-MAGI-2
-git checkout 8da4003
-git apply $REPO/patches/rba-magi-2-single-gpu.patch
+git clone -b single-gpu https://github.com/karthikg-09/RBA-MAGI-2
 ```
 
-Then run it as its README describes, with `--kernel-backend pro6000 --single-gpu --dram-mode in_memory`.
+This branch is RBA-MAGI-2 with the patch already applied. Run it as its README describes, with `--kernel-backend pro6000 --single-gpu --dram-mode in_memory`.
 
 ## License
 
